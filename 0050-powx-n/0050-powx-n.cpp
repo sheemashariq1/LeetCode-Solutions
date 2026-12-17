@@ -1,19 +1,30 @@
 class Solution {
 public:
-    double myPow(double x, int n) {
-        double result=1;
-        long long m=n;
-        if(m<0){
-            x=1/x;
-            m=-m;
-        }
-        while(m>0){
-            if(m%2==1){
-                result=result*x;
-            }
-            x=x*x;
-            m/=2;
-        }
-        return result;
+
+double solve (double x , long long n)
+{
+    if(n==0)
+    {
+        return 1.0;
     }
+    double half=solve(x,n/2);
+    if(n%2==0)
+    {
+        return half * half;
+    }
+    else
+    {
+        return half * half * x;
+    }
+}
+    double myPow(double x, int n) {
+        
+    long long power=n;
+    if(power<0)
+    {
+         power = -power;
+            return 1.0 / solve(x, power);
+    }
+    return solve(x,power);
+}
 };
